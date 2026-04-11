@@ -20,6 +20,18 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Deployment Log
+
+This repository tracks the latest deployment history in `DEPLOYMENT_HISTORY.md`.
+
+Use the built-in log command after each deploy:
+
+```bash
+npm run log-deploy -- <deployment-id> <status> <url> "<note>"
+```
+
+The script keeps the most recent two deployment entries in the file.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
