@@ -75,13 +75,13 @@ export const CommoditiesTerminal = ({ config }: { config?: any }) => {
                 >
                     <div className="flex items-center justify-between mb-4">
                         <span className="text-xs font-black uppercase tracking-widest text-zinc-600">Asset</span>
-                        <Zap className={`w-5 h-5 ${parseFloat(item.arb_yield) > 1.0 ? "text-emerald-500 animate-pulse" : "text-zinc-800"}`} />
+                        <Zap className={`w-5 h-5 ${parseFloat(item['Spread %'] || "0") > 1.0 ? "text-emerald-500 animate-pulse" : "text-zinc-800"}`} />
                     </div>
-                    <h4 className="text-3xl font-black text-white group-hover:text-blue-400 transition-colors uppercase tracking-tight">{item.symbol || "Asset"}</h4>
+                    <h4 className="text-3xl font-black text-white group-hover:text-blue-400 transition-colors uppercase tracking-tight">{item.Commodity || "Asset"}</h4>
                     <div className="mt-4 flex items-center justify-between">
                         <p className="text-sm font-bold text-zinc-500 uppercase tracking-widest">Yield</p>
-                        <p className={`text-xl font-black tracking-tighter ${parseFloat(item.arb_yield) > 1.0 ? "text-emerald-400" : "text-zinc-400"}`}>
-                            {parseFloat(item.arb_yield || "0.0").toFixed(2)}%
+                        <p className={`text-xl font-black tracking-tighter ${parseFloat(item['Spread %'] || "0") > 1.0 ? "text-emerald-400" : "text-zinc-400"}`}>
+                            {parseFloat(item['Spread %'] || "0.0").toFixed(2)}%
                         </p>
                     </div>
                 </motion.div>
@@ -101,39 +101,39 @@ export const CommoditiesTerminal = ({ config }: { config?: any }) => {
                 <div key={i} className="bg-zinc-900/40 border border-zinc-800/60 p-8 rounded-[32px] hover:border-zinc-500/20 transition-all shadow-2xl">
                     <div className="flex items-center justify-between mb-10">
                         <div className="space-y-2">
-                            <p className="text-3xl font-black text-white uppercase tracking-tight">{item.symbol || "Commodity"}</p>
+                            <p className="text-3xl font-black text-white uppercase tracking-tight">{item.Commodity || "Commodity"}</p>
                             <p className="text-xs font-black text-blue-500 uppercase tracking-widest px-3 py-1 bg-blue-500/10 rounded-full inline-block border border-blue-500/20">Institutional Feed Active</p>
                         </div>
                         <div className="text-right">
                             <p className="text-sm font-bold text-zinc-500 uppercase tracking-widest">Spread</p>
-                            <p className="text-2xl font-black text-emerald-400 tracking-tighter">{parseFloat(item.spread || "0.0").toFixed(2)}</p>
+                            <p className="text-2xl font-black text-emerald-400 tracking-tighter">{parseFloat(item['Spread %'] || "0.0").toFixed(2)}</p>
                         </div>
                     </div>
 
                     <div className="grid grid-cols-3 gap-8">
                         <div className="space-y-2">
                             <p className="text-xs font-black uppercase tracking-widest text-zinc-600">Global Price</p>
-                            <p className="text-2xl font-black text-white tracking-tighter">${parseFloat(item.global_price || "0.0").toFixed(2)}</p>
+                            <p className="text-2xl font-black text-white tracking-tighter">${parseFloat(item['Price (₹)'] || "0.0").toFixed(2)}</p>
                         </div>
                         <div className="space-y-2 relative">
                             <div className="absolute -left-4 top-1/2 -translate-y-1/2 w-[1px] h-12 bg-zinc-800" />
                             <p className="text-xs font-black uppercase tracking-widest text-zinc-600">USD/INR</p>
-                            <p className="text-2xl font-black text-white tracking-tighter">₹{parseFloat(item.usd_inr || "84.0").toFixed(2)}</p>
+                            <p className="text-2xl font-black text-white tracking-tighter">₹{parseFloat(item.USDINR || "84.0").toFixed(2)}</p>
                         </div>
                         <div className="space-y-2 relative">
                             <div className="absolute -left-4 top-1/2 -translate-y-1/2 w-[1px] h-12 bg-zinc-800" />
                             <p className="text-xs font-black uppercase tracking-widest font-bold text-emerald-500 underline decoration-dotted underline-offset-8">Local NSE</p>
-                            <p className="text-2xl font-black text-emerald-500 tracking-tighter">₹{parseFloat(item.local_price || "0.0").toFixed(2)}</p>
+                            <p className="text-2xl font-black text-emerald-500 tracking-tighter">₹{parseFloat(item['Price (₹)'] || "0.0").toFixed(2)}</p>
                         </div>
                     </div>
 
                     <div className="mt-10 pt-10 border-t border-zinc-800/40 flex items-center justify-between">
                         <div className="flex items-center gap-4">
-                            <div className={`p-3 rounded-xl ${parseFloat(item.arb_yield) > 0.5 ? "bg-emerald-500/10 text-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.1)]" : "bg-zinc-800 text-zinc-600"}`}>
+                            <div className={`p-3 rounded-xl ${parseFloat(item['Spread %'] || "0") > 0.5 ? "bg-emerald-500/10 text-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.1)]" : "bg-zinc-800 text-zinc-600"}`}>
                                 <TrendingUp className="w-5 h-5" />
                             </div>
                             <p className="text-sm font-bold text-zinc-400">
-                                Action: <span className="text-zinc-200 uppercase font-black tracking-widest ml-1">{item.action_label || "Hold"}</span>
+                                Action: <span className="text-zinc-200 uppercase font-black tracking-widest ml-1">{item.Decision || "Hold"}</span>
                             </p>
                         </div>
                         <button className="text-sm font-black uppercase tracking-widest text-blue-500 hover:tracking-[0.2em] transition-all flex items-center gap-2 group">

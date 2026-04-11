@@ -1,16 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { fetchWithRetry, BACKEND_URL } from '@/lib/api';
+import { fetchWithTimeout, BACKEND_URL } from '@/lib/api';
 
 export async function GET() {
   try {
     const url = `${BACKEND_URL}/api/commodities`;
     console.log(`[API Proxy] Commodities GET: ${url}`);
 
-    const response = await fetchWithRetry(url, {
+    // Use longer timeout for commodities data fetching (60 seconds)
+    const response = await fetchWithTimeout(url, {
       headers: {
         'Accept': 'application/json',
       },
-    });
+    }, 60000);
 
     if (!response.ok) {
       const errorText = await response.text();

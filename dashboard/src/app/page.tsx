@@ -237,6 +237,7 @@ const StatCard = ({ icon: Icon, label, value, trend, color }: any) => (
 import { LiveScanner } from "@/components/LiveScanner";
 import { MFTerminal } from "@/components/MFTerminal";
 import { CommoditiesTerminal } from "@/components/CommoditiesTerminal";
+import { OptionsAlgoTerminal } from "@/components/OptionsAlgoTerminal";
 
 const LandingDashboard = () => (
   <div className="space-y-8 p-8 ml-64 min-h-screen bg-black text-white">
@@ -372,6 +373,15 @@ export default function App() {
                 <p className="text-zinc-500 font-bold uppercase tracking-widest text-xs">Global-Local Price Parity x Arbitrage Edge</p>
             </div>
             <CommoditiesTerminal config={scannerConfig} />
+          </motion.div>
+      case "algos":
+        return (
+          <motion.div 
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="p-8 ml-64 min-h-screen bg-black"
+          >
+            <OptionsAlgoTerminal config={scannerConfig} />
           </motion.div>
         );
       default:
