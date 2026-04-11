@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { 
   ShieldCheck, 
   TrendingUp, 
@@ -9,7 +9,10 @@ import {
   Table as TableIcon,
   ChevronRight,
   Zap,
-  Target
+  Target,
+  ArrowUpDown,
+  ChevronUp,
+  ChevronDown
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -17,6 +20,10 @@ export const MFTerminal = ({ config }: { config?: any }) => {
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<any[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [sortConfig, setSortConfig] = useState<{ key: string, direction: 'asc' | 'desc' | null }>({
+    key: 'Alpha',
+    direction: 'desc'
+  });
 
   const fetchAnalysis = async () => {
     setLoading(true);
@@ -37,6 +44,43 @@ export const MFTerminal = ({ config }: { config?: any }) => {
     fetchAnalysis();
   }, []);
 
+  const handleSort = (key: string) => {
+    let direction: 'asc' | 'desc' = 'asc';
+    if (sortConfig.key === key && sortConfig.direction === 'asc') {
+      direction = 'desc';
+    }
+    setSortConfig({ key, direction });
+  };
+
+  const sortedResults = useMemo(() => {
+    if (!sortConfig.key || !sortConfig.direction) return results;
+
+    return [...results].sort((a, b) => {
+      const aVal = a[sortConfig.key];
+      const bVal = b[sortConfig.key];
+
+      if (aVal === bVal) return 0;
+
+      // Handle numeric values
+      const aNum = parseFloat(aVal);
+      const bNum = parseFloat(bVal);
+
+      if (!isNaN(aNum) && !isNaN(bNum)) {
+        return sortConfig.direction === 'asc' ? aNum - bNum : bNum - aNum;
+      }
+
+      // Handle strings
+      return sortConfig.direction === 'asc' 
+        ? String(aVal).localeCompare(String(bVal))
+        : String(bVal).localeCompare(String(aVal));
+    });
+  }, [results, sortConfig]);
+
+  const SortIcon = ({ column }: { column: string }) => {
+    if (sortConfig.key !== column) return <ArrowUpDown className="w-3 h-3 opacity-30" />;
+    return sortConfig.direction === 'asc' ? <ChevronUp className="w-3 h-3 text-blue-500" /> : <ChevronDown className="w-3 h-3 text-blue-500" />;
+  };
+
   return (
     <div className="space-y-8">
       {/* Header Metric Cards */}
@@ -44,14 +88,14 @@ export const MFTerminal = ({ config }: { config?: any }) => {
         <div className="bg-zinc-900/40 border border-zinc-800/80 p-6 rounded-3xl">
           <p className="text-zinc-500 text-xs font-bold uppercase tracking-widest mb-1">Consistency Score Average</p>
           <div className="flex items-center gap-2">
-            <h3 className="text-3xl font-black text-white">88.4</h3>
+            <h3 className="text-3xl font-black text-white">88.40</h3>
             <span className="text-emerald-500 font-bold text-sm">↑ 2.4%</span>
           </div>
         </div>
         <div className="bg-zinc-900/40 border border-zinc-800/80 p-6 rounded-3xl">
           <p className="text-zinc-500 text-xs font-bold uppercase tracking-widest mb-1">Benchmark Alpha</p>
           <div className="flex items-center gap-2">
-            <h3 className="text-3xl font-black text-white">12.8%</h3>
+            <h3 className="text-3xl font-black text-white">12.80%</h3>
             <span className="text-emerald-500 font-bold text-sm">Outperforming</span>
           </div>
         </div>
@@ -70,14 +114,14 @@ export const MFTerminal = ({ config }: { config?: any }) => {
       {/* Main Analysis Table */}
       <div className="bg-zinc-900/30 border border-zinc-800/50 rounded-[32px] overflow-hidden backdrop-blur-md">
         <div className="p-8 border-b border-zinc-800/60 flex items-center justify-between">
-          <h3 className="text-xl font-black flex items-center gap-3 text-white">
+          <h3 className="text-xl font-black flex items-center gap-3 text-white uppercase tracking-tighter">
             <ShieldCheck className="text-emerald-500" />
             MF Consistency Rankings
           </h3>
           <button 
             onClick={fetchAnalysis}
             disabled={loading}
-            className="text-xs font-black uppercase tracking-widest text-blue-500 hover:text-blue-400 transition-colors flex items-center gap-2"
+            className="text-sm font-black uppercase tracking-widest text-blue-500 hover:text-blue-400 transition-colors flex items-center gap-2"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <TrendingUp className="w-4 h-4" />}
             Refresh Data
@@ -117,54 +161,86 @@ export const MFTerminal = ({ config }: { config?: any }) => {
                 animate={{ opacity: 1 }}
                 className="overflow-x-auto"
               >
-                <table className="w-full text-left border-collapse">
+                <table className="w-full text-left border-collapse min-w-[800px]">
                   <thead>
-                    <tr className="bg-zinc-950/40">
-                      <th className="px-8 py-4 text-xs font-black uppercase tracking-widest text-zinc-600">Scheme Name / Code</th>
-                      <th className="px-8 py-4 text-xs font-black uppercase tracking-widest text-zinc-600">Category</th>
-                      <th className="px-8 py-4 text-xs font-black uppercase tracking-widest text-zinc-600">Alpha</th>
-                      <th className="px-8 py-4 text-xs font-black uppercase tracking-widest text-zinc-600">Consistency</th>
-                      <th className="px-8 py-4 text-xs font-black uppercase tracking-widest text-zinc-600">Integrity</th>
+                    <tr className="bg-zinc-950/40 border-b border-zinc-800/40">
+                      <th 
+                        onClick={() => handleSort('Scheme')}
+                        className="px-8 py-5 text-sm font-black uppercase tracking-widest text-zinc-500 cursor-pointer hover:bg-zinc-900/60 transition-colors"
+                      >
+                        <div className="flex items-center gap-2">
+                            Scheme Name / Code
+                            <SortIcon column="Scheme" />
+                        </div>
+                      </th>
+                      <th 
+                        onClick={() => handleSort('Category')}
+                        className="px-8 py-5 text-sm font-black uppercase tracking-widest text-zinc-500 cursor-pointer hover:bg-zinc-900/60 transition-colors"
+                      >
+                        <div className="flex items-center gap-2">
+                            Category
+                            <SortIcon column="Category" />
+                        </div>
+                      </th>
+                      <th 
+                        onClick={() => handleSort('Alpha')}
+                        className="px-8 py-5 text-sm font-black uppercase tracking-widest text-zinc-500 cursor-pointer hover:bg-zinc-900/60 transition-colors"
+                      >
+                        <div className="flex items-center gap-2">
+                            Alpha
+                            <SortIcon column="Alpha" />
+                        </div>
+                      </th>
+                      <th 
+                        onClick={() => handleSort('Consistency Score')}
+                        className="px-8 py-5 text-sm font-black uppercase tracking-widest text-zinc-500 cursor-pointer hover:bg-zinc-900/60 transition-colors"
+                      >
+                        <div className="flex items-center gap-2">
+                            Consistency
+                            <SortIcon column="Consistency Score" />
+                        </div>
+                      </th>
+                      <th className="px-8 py-5 text-sm font-black uppercase tracking-widest text-zinc-500">Integrity</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-zinc-800/40">
-                    {results.map((fund, i) => (
+                    {sortedResults.map((fund, i) => (
                       <tr key={i} className="hover:bg-zinc-900/40 transition-colors group">
                         <td className="px-8 py-6">
                           <div className="flex items-center gap-4">
-                            <div className="w-10 h-10 bg-zinc-900 rounded-xl flex items-center justify-center font-bold text-xs text-zinc-400 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-sm">
+                            <div className="w-12 h-12 bg-zinc-900 border border-zinc-800 rounded-xl flex items-center justify-center font-black text-sm text-zinc-500 group-hover:bg-emerald-600 group-hover:text-white transition-all shadow-sm">
                               {String(fund["Scheme Code"] || "MF").substring(0, 2).toUpperCase()}
                             </div>
                             <div>
-                                <p className="font-bold text-white leading-tight">{fund["Scheme"] || "Growth Fund"}</p>
-                                <p className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest mt-0.5">Rolling Returns (3Y)</p>
+                                <p className="font-bold text-white text-base leading-tight">{fund["Scheme"] || "Growth Fund"}</p>
+                                <p className="text-xs font-bold text-zinc-600 uppercase tracking-widest mt-1">Rolling Returns (3Y)</p>
                             </div>
                           </div>
                         </td>
                         <td className="px-8 py-6">
-                          <span className="px-3 py-1 bg-zinc-800 rounded-lg text-xs font-bold text-zinc-300">
+                          <span className="px-4 py-1.5 bg-zinc-800 border border-zinc-700 rounded-lg text-sm font-bold text-zinc-300">
                             {fund["Category"] || "Equity"}
                           </span>
                         </td>
                         <td className="px-8 py-6">
-                            <p className="font-black text-emerald-400">+{parseFloat(fund["Alpha"] || "0").toFixed(2)}%</p>
+                            <p className="font-black text-emerald-400 text-lg">+{parseFloat(fund["Alpha"] || "0").toFixed(2)}%</p>
                         </td>
                         <td className="px-8 py-6">
-                            <div className="w-full max-w-[120px] bg-zinc-800 h-2 rounded-full overflow-hidden">
+                            <div className="w-full max-w-[160px] bg-zinc-950 h-3 rounded-full overflow-hidden border border-zinc-800/50">
                                 <motion.div 
                                     initial={{ width: 0 }}
                                     animate={{ width: `${fund["Conviction Score"] || fund["Consistency Score"] || 0}%` }}
-                                    className="h-full bg-blue-500 rounded-full"
+                                    className="h-full bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.5)] rounded-full"
                                 />
                             </div>
-                            <p className="text-[10px] font-black text-zinc-600 mt-1 uppercase tracking-widest">
-                                {Math.round(fund["Conviction Score"] || fund["Consistency Score"] || 0)}% Consistency
+                            <p className="text-xs font-black text-zinc-500 mt-2 uppercase tracking-widest">
+                                {parseFloat(fund["Conviction Score"] || fund["Consistency Score"] || 0).toFixed(2)}% Consistency
                             </p>
                         </td>
                         <td className="px-8 py-6">
-                            <div className="flex items-center gap-2">
-                                <div className="w-2 h-2 rounded-full bg-emerald-500" />
-                                <span className="text-xs font-black uppercase tracking-tighter text-emerald-500">Verified</span>
+                            <div className="flex items-center gap-3">
+                                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                                <span className="text-sm font-black uppercase tracking-widest text-emerald-500">Verified</span>
                             </div>
                         </td>
                       </tr>
