@@ -9,7 +9,7 @@ export async function GET(request: Request) {
     const response = await fetchWithRetry(`${BACKEND_URL}/api/options/expiries?symbol=${encodeURIComponent(symbol)}`);
     const data = await response.json();
     return NextResponse.json(data);
-  } catch (error: any) {
+  } catch (error) {
     console.error('[API Options Expiries] Error:', error);
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

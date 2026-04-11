@@ -16,11 +16,11 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-export const MFTerminal = ({ config }: { config?: any }) => {
+export const MFTerminal = ({ config }: { config? }) => {
   const [loading, setLoading] = useState(false);
-  const [results, setResults] = useState<any[]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const [sortConfig, setSortConfig] = useState<{ key: string, direction: 'asc' | 'desc' | null }>({
+  const [results, setResults] = useState([]);
+  const [error, setError] = useState(null);
+  const [sortConfig, setSortConfig] = useState({
     key: 'Alpha',
     direction: 'desc'
   });
@@ -33,7 +33,7 @@ export const MFTerminal = ({ config }: { config?: any }) => {
       if (!resp.ok) throw new Error("Analysis failed");
       const data = await resp.json();
       setResults(data);
-    } catch (err: any) {
+    } catch (err) {
       setError(err.message || "An unexpected error occurred");
     } finally {
       setLoading(false);
@@ -44,7 +44,7 @@ export const MFTerminal = ({ config }: { config?: any }) => {
     fetchAnalysis();
   }, []);
 
-  const handleSort = (key: string) => {
+  const handleSort = (key) => {
     let direction: 'asc' | 'desc' = 'asc';
     if (sortConfig.key === key && sortConfig.direction === 'asc') {
       direction = 'desc';
@@ -76,7 +76,7 @@ export const MFTerminal = ({ config }: { config?: any }) => {
     });
   }, [results, sortConfig]);
 
-  const SortIcon = ({ column }: { column: string }) => {
+  const SortIcon = ({ column }: { column }) => {
     if (sortConfig.key !== column) return <ArrowUpDown className="w-3 h-3 opacity-30" />;
     return sortConfig.direction === 'asc' ? <ChevronUp className="w-3 h-3 text-blue-500" /> : <ChevronDown className="w-3 h-3 text-blue-500" />;
   };

@@ -28,36 +28,36 @@ import {
 } from "recharts";
 
 interface OptionRow {
-  Strike: number;
+  Strike;
   Type: "CE" | "PE";
-  IV: number;
-  Delta: number;
-  Gamma: number;
-  Theta: number;
-  Vega: number;
-  OI: number;
-  Premium: number;
-  contractSymbol: string;
+  IV;
+  Delta;
+  Gamma;
+  Theta;
+  Vega;
+  OI;
+  Premium;
+  contractSymbol;
 }
 
 interface StrategyResult {
-  Strategy: string;
-  Strike: string | number;
-  Premium: number;
-  IV: number;
+  Strategy;
+  Strike | number;
+  Premium;
+  IV;
 }
 
 const UNDERLYINGS = ["^NSEI", "^NSEBANK", "NIFTYBEES.NS", "BANKBEES.NS"];
 
-export const OptionsAlgoTerminal = ({ config }: { config: any }) => {
+export const OptionsAlgoTerminal = ({ config }: { config }) => {
   const [underlying, setUnderlying] = useState("^NSEI");
-  const [expiries, setExpiries] = useState<string[]>([]);
+  const [expiries, setExpiries] = useState([]);
   const [expiry, setExpiry] = useState("");
-  const [chain, setChain] = useState<OptionRow[]>([]);
+  const [chain, setChain] = useState([]);
   const [spot, setSpot] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [selectedStrategy, setSelectedStrategy] = useState<string | null>(null);
+  const [error, setError] = useState(null);
+  const [selectedStrategy, setSelectedStrategy] = useState(null);
 
   // Fetch expiries when underlying changes
   useEffect(() => {

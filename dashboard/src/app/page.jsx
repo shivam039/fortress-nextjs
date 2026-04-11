@@ -20,10 +20,10 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 
 const Sidebar = ({ activeTab, setActiveTab, config, setConfig }: { 
-  activeTab: string, 
-  setActiveTab: (tab: string) => void,
-  config: any,
-  setConfig: (c: any) => void
+  activeTab, 
+  setActiveTab: (tab) => void,
+  config,
+  setConfig: (c) => void
 }) => {
   const menuItems = [
     { id: "scanner", label: "Live Scanner", icon: Search },
@@ -169,7 +169,7 @@ const Sidebar = ({ activeTab, setActiveTab, config, setConfig }: {
 };
 
 const Header = () => {
-  const [status, setStatus] = useState<string>("connecting");
+  const [status, setStatus] = useState("connecting");
 
   useEffect(() => {
     fetch("/api/health")
@@ -215,7 +215,7 @@ const Header = () => {
   );
 };
 
-const StatCard = ({ icon: Icon, label, value, trend, color }: any) => (
+const StatCard = ({ icon: Icon, label, value, trend, color }) => (
   <div className="bg-zinc-900/50 border border-zinc-800 p-6 rounded-3xl hover:border-zinc-700 transition-all">
     <div className="flex items-center justify-between mb-4">
       <div className={`p-3 rounded-2xl bg-${color}-500/10 text-${color}-400`}>

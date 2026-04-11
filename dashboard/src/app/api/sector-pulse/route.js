@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
 
     const data = await response.json();
     return NextResponse.json(data);
-  } catch (error: any) {
+  } catch (error) {
     console.error(`[API Proxy] Fatal error fetching Sector Pulse:`, error.message || error);
     return NextResponse.json(
       { error: 'Backend unavailable', details: error.message },

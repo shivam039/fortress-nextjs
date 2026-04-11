@@ -14,7 +14,7 @@ export async function GET(request: Request) {
     const response = await fetchWithRetry(`${BACKEND_URL}/api/options/chain?symbol=${encodeURIComponent(symbol)}&expiry=${encodeURIComponent(expiry)}`);
     const data = await response.json();
     return NextResponse.json(data);
-  } catch (error: any) {
+  } catch (error) {
     console.error('[API Options Chain] Error:', error);
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

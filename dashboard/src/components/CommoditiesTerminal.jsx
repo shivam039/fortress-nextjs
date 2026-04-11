@@ -14,10 +14,10 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-export const CommoditiesTerminal = ({ config }: { config?: any }) => {
+export const CommoditiesTerminal = ({ config }: { config? }) => {
   const [loading, setLoading] = useState(false);
-  const [results, setResults] = useState<any[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  const [results, setResults] = useState([]);
+  const [error, setError] = useState(null);
 
   const fetchCommodities = async () => {
     setLoading(true);
@@ -27,7 +27,7 @@ export const CommoditiesTerminal = ({ config }: { config?: any }) => {
       if (!resp.ok) throw new Error("Commodities fetch failed");
       const data = await resp.json();
       setResults(data);
-    } catch (err: any) {
+    } catch (err) {
       setError(err.message || "An unexpected error occurred");
     } finally {
       setLoading(false);

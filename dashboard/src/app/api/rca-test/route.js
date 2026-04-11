@@ -47,7 +47,7 @@ export async function GET() {
       backend_response: data,
       backend_url: testUrl,
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error(`[RCA Test] Error:`, error);
     
     return NextResponse.json({

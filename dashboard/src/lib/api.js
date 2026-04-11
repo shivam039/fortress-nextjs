@@ -7,7 +7,7 @@ export const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || process.env.BACKEN
     ? 'https://shivam039-dev-fortress-engine.hf.space'
     : 'http://localhost:8000');
 
-export async function fetchWithTimeout(url: string, options: any = {}, timeout = 15000) {
+export async function fetchWithTimeout(url, options = {}, timeout = 15000) {
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), timeout);
 
@@ -32,8 +32,8 @@ export async function fetchWithTimeout(url: string, options: any = {}, timeout =
   }
 }
 
-export async function fetchWithRetry(url: string, options: any = {}, retries = 2) {
-  let lastError: any;
+export async function fetchWithRetry(url, options = {}, retries = 2) {
+  let lastError;
 
   for (let i = 0; i <= retries; i++) {
     try {
@@ -49,7 +49,7 @@ export async function fetchWithRetry(url: string, options: any = {}, retries = 2
       if (response.ok || i === retries) {
         return response;
       }
-    } catch (error: any) {
+    } catch (error) {
       lastError = error;
       console.error(`[API Proxy] Attempt ${i + 1} failed for ${url}:`, error.message || error);
       

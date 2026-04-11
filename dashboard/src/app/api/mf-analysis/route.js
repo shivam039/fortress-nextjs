@@ -30,7 +30,7 @@ export async function GET(request: NextRequest) {
 
     const data = await response.json();
     return NextResponse.json(data);
-  } catch (error: any) {
+  } catch (error) {
     console.error(`[API Proxy] Fatal error fetching MF analysis:`, error.message || error);
     return NextResponse.json(
       { 

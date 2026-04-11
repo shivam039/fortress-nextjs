@@ -16,7 +16,7 @@ export async function GET() {
       resolved_backend_url: backendUrl,
       timestamp: new Date().toISOString(),
     });
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
       { error: error.message },
       { status: 500 }

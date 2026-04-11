@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const ALL_COLUMNS: any = {
+const ALL_COLUMNS = {
     "Symbol": { label: "Symbol" },
     "Verdict": { label: "Verdict" },
     "Actions": { label: "Trade Now" },
@@ -76,17 +76,17 @@ const ALL_COLUMNS: any = {
     "Avoid_Flag": { label: "Avoid" }
 };
 
-export const LiveScanner = ({ config }: { config: any }) => {
+export const LiveScanner = ({ config }: { config }) => {
   const [universe, setUniverse] = useState("Nifty 50");
   const [scanning, setScanning] = useState(false);
-  const [results, setResults] = useState<any[]>([]);
-  const [sectorPulse, setSectorPulse] = useState<any[]>([]);
-  const [universes, setUniverses] = useState<string[]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const [activeColumns, setActiveColumns] = useState<string[]>(["Symbol", "Score", "Price", "Technical_Score", "Fundamental_Score", "Sector", "Strategy", "Verdict", "RSI", "Velocity", "Actions"]);
+  const [results, setResults] = useState([]);
+  const [sectorPulse, setSectorPulse] = useState([]);
+  const [universes, setUniverses] = useState([]);
+  const [error, setError] = useState(null);
+  const [activeColumns, setActiveColumns] = useState(["Symbol", "Score", "Price", "Technical_Score", "Fundamental_Score", "Sector", "Strategy", "Verdict", "RSI", "Velocity", "Actions"]);
   const [showColPicker, setShowColPicker] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [sortConfig, setSortConfig] = useState<{ key: string, direction: 'asc' | 'desc' | null }>({
+  const [sortConfig, setSortConfig] = useState({
     key: 'Score',
     direction: 'desc'
   });
@@ -98,7 +98,7 @@ export const LiveScanner = ({ config }: { config: any }) => {
       .catch(err => console.error("Error fetching universes", err));
   }, []);
 
-  const fetchSectorPulse = async (uni: string) => {
+  const fetchSectorPulse = async (uni) => {
     try {
       const res = await fetch(`/api/sector-pulse?universe=${encodeURIComponent(uni)}`);
       const data = await res.json();
@@ -131,14 +131,14 @@ export const LiveScanner = ({ config }: { config: any }) => {
       const data = await resp.json();
       setResults(data);
       fetchSectorPulse(universe);
-    } catch (err: any) {
+    } catch (err) {
       setError(err.message || "An unexpected error occurred");
     } finally {
       setScanning(false);
     }
   };
 
-  const handleSort = (key: string) => {
+  const handleSort = (key) => {
     let direction: 'asc' | 'desc' = 'asc';
     if (sortConfig.key === key && sortConfig.direction === 'asc') {
       direction = 'desc';
@@ -146,7 +146,7 @@ export const LiveScanner = ({ config }: { config: any }) => {
     setSortConfig({ key, direction });
   };
 
-  const sortData = (data: any[]) => {
+  const sortData = (data[]) => {
     if (!sortConfig.key || !sortConfig.direction) return data;
 
     return [...data].sort((a, b) => {
@@ -191,7 +191,7 @@ export const LiveScanner = ({ config }: { config: any }) => {
   const momentumPicks = useMemo(() => filteredResults.filter(r => r.Strategy === "Momentum Pick" && r.Score >= 60), [filteredResults]);
   const longTermPicks = useMemo(() => filteredResults.filter(r => r.Strategy === "Long-Term Pick" && r.Score >= 60), [filteredResults]);
 
-  const SortIcon = ({ column }: { column: string }) => {
+  const SortIcon = ({ column }: { column }) => {
     if (sortConfig.key !== column) return <ArrowUpDown className="w-3 h-3 opacity-30" />;
     return sortConfig.direction === 'asc' ? <ChevronUp className="w-3 h-3 text-blue-500" /> : <ChevronDown className="w-3 h-3 text-blue-500" />;
   };
