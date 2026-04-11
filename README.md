@@ -1,14 +1,16 @@
-# Fortress Terminal v2.0
+# Fortress Terminal v2.0 - Frontend
 
-A modern, full-stack institutional-grade stock analysis platform featuring a Next.js frontend and FastAPI backend. This is the complete migration from the original Streamlit-based Fortress 95 Pro, now with enhanced UI/UX, real-time data processing, and scalable architecture.
+A modern Next.js frontend for institutional-grade stock analysis. This is the frontend-only repository for Fortress Terminal v2.0.
 
-## 🏗️ Architecture
+> 📌 **Backend Repository**: [shivam039/fortress-engine](https://github.com/shivam039/fortress-engine) runs on [Hugging Face Spaces](https://huggingface.co/spaces/shivam039-dev/fortress-engine)
 
-- **Frontend**: Next.js 14 with TypeScript, Tailwind CSS, and Framer Motion
-- **Backend**: FastAPI with Python 3.9+, async processing
-- **Database**: SQLite for local development (easily configurable for PostgreSQL/MySQL)
-- **Data Sources**: Yahoo Finance, NSE, and custom APIs
-- **Deployment**: Docker-ready with production optimizations
+## 🏗️ Stack
+
+- **Framework**: Next.js 14 with TypeScript
+- **Styling**: Tailwind CSS + Framer Motion
+- **UI Components**: Custom React components
+- **Real-time Updates**: Dynamic data fetching from backend API
+- **Deployment**: Vercel
 
 ## 🛡️ Key Features
 
@@ -33,159 +35,127 @@ A modern, full-stack institutional-grade stock analysis platform featuring a Nex
 ## 📦 Installation
 
 ### Prerequisites
-- Python 3.9+
 - Node.js 18+
-- Git
+- npm or yarn
 
 ### Setup
 
 1. **Clone the repository:**
    ```bash
-   git clone <repository_url>
+   git clone https://github.com/shivam039/fortress-nextjs.git
    cd fortress-nextjs
    ```
 
-2. **Backend Setup:**
+2. **Install dependencies:**
    ```bash
-   cd engine
-   python3 -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   pip install -r ../requirements.txt
+   npm install --prefix dashboard
    ```
 
-3. **Frontend Setup:**
-   ```bash
-   cd ../dashboard
-   npm install
-   ```
+3. **Configure backend API URL** (if running locally):
+   - Edit `dashboard/src/lib/api.ts` if needed
+   - Default expects backend at `http://localhost:8000`
 
-## 🚀 Usage
+## 🚀 Development
 
-### Development Mode
-
-1. **Start the Backend:**
-   ```bash
-   cd engine
-   python3 main.py
-   ```
-   Backend will be available at `http://localhost:8000`
-
-2. **Start the Frontend:**
-   ```bash
-   cd dashboard
-   npm run dev
-   ```
-   Frontend will be available at `http://localhost:3000`
-
-### Production Build
-
+### Start Development Server
 ```bash
-# Build frontend
-cd dashboard
-npm run build
-
-# Start production servers
-# Backend: python3 main.py
-# Frontend: npm start (after build)
+npm run dev --prefix dashboard
 ```
+Frontend available at `http://localhost:3000`
+
+### Build for Production
+```bash
+npm run build --prefix dashboard
+npm run start --prefix dashboard
+```
+
+### Lint & Format
+```bash
+npm run lint --prefix dashboard
+```
+
+## 🔗 Backend Integration
+
+The frontend communicates with the backend API at:
+- **Local Development**: `http://localhost:8000`
+- **Production**: Backend runs on [Hugging Face Spaces](https://huggingface.co/spaces/shivam039-dev/fortress-engine)
+
+### API Routes Used
+- `/api/health` - Health check
+- `/api/universes` - Available stock universes
+- `/api/scan` - Run stock scan
+- `/api/sector-pulse` - Sector intelligence
+- `/api/mf-analysis` - Mutual fund analysis
+- `/api/commodities` - Commodities data
+- `/api/options/chain` - Options chain data
+- `/api/options/expiries` - Options expiry dates
+
+See [Backend Repository](https://github.com/shivam039/fortress-engine) for complete API documentation.
 
 ## ⚙️ Configuration
 
-### Backend Configuration
-- **Universe Management**: Edit `engine/fortress_config.py` for ticker groups
-- **Scoring Weights**: Modify `engine/stock_scanner/logic.py` for algorithm tuning
-- **Database**: Configure connection in `engine/utils/db_connection.py`
-
 ### Frontend Configuration
-- **API Endpoints**: Update `dashboard/src/app/api/*` routes if backend port changes
-- **UI Customization**: Modify components in `dashboard/src/components/`
-- **Styling**: Tailwind classes in component files
+- **API Endpoints**: Defined in `dashboard/src/lib/api.ts`
+- **UI Customization**: Components in `dashboard/src/components/`
+- **Styling**: Tailwind CSS classes in component files
+- **Layout**: Main layout in `dashboard/src/app/layout.tsx`
 
-## 📊 API Endpoints
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/health` | GET | Health check |
-| `/api/universes` | GET | Available stock universes |
-| `/api/scan` | POST | Run stock scan with parameters |
-| `/api/sector-pulse` | GET | Sector intelligence data |
-| `/api/mf-analysis` | GET | Mutual fund analysis |
-| `/api/commodities` | GET | Commodities data |
-
-### Scan API Example
-```json
-{
-  "universe": "Nifty 50",
-  "portfolio_val": 1000000,
-  "risk_pct": 0.01,
-  "weights": {
-    "technical": 50,
-    "fundamental": 25,
-    "sentiment": 15,
-    "context": 10
-  },
-  "enable_regime": true,
-  "liquidity_cr_min": 8.0,
-  "market_cap_cr_min": 1500.0,
-  "price_min": 80.0,
-  "broker": "Zerodha"
-}
+### Environment Variables
+Create `.env.local` in the `dashboard/` folder:
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000
 ```
 
-## 🐳 Docker Deployment
+## � Project Structure
 
-```dockerfile
-# Build multi-stage Dockerfile
-FROM python:3.9-slim as backend
-WORKDIR /app/engine
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-COPY . .
-EXPOSE 8000
-CMD ["python3", "main.py"]
-
-FROM node:18-alpine as frontend
-WORKDIR /app/dashboard
-COPY package*.json .
-RUN npm install
-COPY . .
-RUN npm run build
-EXPOSE 3000
-CMD ["npm", "start"]
-```
-
-## 🔧 Development
-
-### Project Structure
 ```
 fortress-nextjs/
-├── dashboard/          # Next.js frontend
+├── dashboard/                 # Next.js frontend application
 │   ├── src/
-│   │   ├── app/
-│   │   │   ├── api/    # API proxy routes
-│   │   │   └── page.tsx
-│   │   └── components/
+│   │   ├── app/              # App router pages & API routes
+│   │   │   ├── api/          # Backend proxy routes
+│   │   │   ├── globals.css   # Global styles
+│   │   │   ├── layout.tsx    # Root layout
+│   │   │   └── page.tsx      # Home page
+│   │   ├── components/       # React components
+│   │   │   ├── CommoditiesTerminal.tsx
+│   │   │   ├── LiveScanner.tsx
+│   │   │   ├── MFTerminal.tsx
+│   │   │   └── OptionsAlgoTerminal.tsx
+│   │   └── lib/
+│   │       └── api.ts        # API client
+│   ├── public/               # Static assets
+│   ├── eslint.config.mjs     # ESLint configuration
+│   ├── next.config.ts        # Next.js configuration
+│   ├── tsconfig.json         # TypeScript configuration
+│   ├── postcss.config.mjs    # PostCSS configuration
+│   ├── tailwind.config.ts    # Tailwind CSS configuration
 │   └── package.json
-├── engine/            # FastAPI backend
-│   ├── main.py
-│   ├── stock_scanner/
-│   ├── mf_lab/
-│   └── utils/
-├── requirements.txt   # Python dependencies
+├── node_modules/
+├── package.json              # Root package.json (workspace config)
+├── package-lock.json
 └── README.md
 ```
-
-### Adding New Features
-1. **Backend**: Add endpoints in `engine/main.py`
-2. **Frontend**: Create API routes in `dashboard/src/app/api/`
-3. **UI**: Add components in `dashboard/src/components/`
 
 ## 📈 Performance
 
 - **Real-time Processing**: Async data fetching with caching
-- **Optimized Queries**: Batch stock data downloads
-- **Memory Management**: Efficient pandas operations
+- **Optimized Queries**: Batch stock data downloads via backend API
 - **UI Responsiveness**: Virtualized tables for large datasets
+
+## 🚀 Deployment
+
+### Deploy to Vercel
+1. Connect your GitHub repository to Vercel
+2. Set root directory to `dashboard/`
+3. Deploy
+
+```bash
+vercel --cwd dashboard
+```
+
+### Environment Variables (Vercel)
+Set `NEXT_PUBLIC_API_URL` to your backend URL on Vercel.
 
 ## 🤝 Contributing
 
@@ -199,50 +169,24 @@ fortress-nextjs/
 
 This project is proprietary software. See LICENSE file for details.
 
+## 🔗 Related Repositories
+
+- **Backend**: [shivam039/fortress-engine](https://github.com/shivam039/fortress-engine)
+- **API Documentation**: Available in backend repository
+
 ## 🆘 Support
 
-For issues and questions:
-- Check the troubleshooting section below
-- Review the API documentation
-- Open an issue on GitHub
+For frontend-specific issues:
+- Check dashboard code in `src/components/`
+- Review Next.js configuration in `next.config.ts`
+- Check browser developer console for errors
 
-## 🔍 Troubleshooting
-
-### Common Issues
-
-**Backend Connection Error:**
-- Ensure FastAPI is running on port 8000
-- Check firewall settings
-- Verify Python dependencies
-
-**Frontend Build Errors:**
-- Clear node_modules: `rm -rf node_modules && npm install`
-- Check Node.js version: `node --version`
-
-**Data Fetching Issues:**
-- Verify internet connection for Yahoo Finance
-- Check ticker symbols in configuration
-- Review error logs in terminal
-
-### Logs
-- Backend: Check FastAPI console output
-- Frontend: Browser developer tools console
-- Database: SQLite logs in application directory
+For backend/API issues:
+- Visit [fortress-engine repository](https://github.com/shivam039/fortress-engine)
+- Check [Hugging Face Space](https://huggingface.co/spaces/shivam039-dev/fortress-engine)
 
 ---
 
-**Version**: 2.0.0
-**Last Updated**: March 2026
-**Compatibility**: Python 3.9+, Node.js 18+
-
-3.  **Execute Scan:**
-    - Click **🚀 EXECUTE SYSTEM SCAN** to start processing.
-    - The system will fetch data, compute scores, and display actionable setups sorted by conviction score.
-    - View the **Conviction Heatmap** for a visual summary.
-
-## ⚠️ Disclaimer
-
-This software is for **educational and research purposes only**. It does not constitute financial advice.
-- Trading stocks involves significant risk.
-- The "Verdict" and "Score" are algorithmic outputs and should not be blindly followed.
-- Always perform your own due diligence before making investment decisions.
+**Version**: 2.0.0  
+**Frontend Only**: Yes (Backend in separate repository)  
+**Compatibility**: Node.js 18+, TypeScript 5+
