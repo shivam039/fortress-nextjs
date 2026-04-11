@@ -76,7 +76,7 @@ const ALL_COLUMNS = {
     "Avoid_Flag": { label: "Avoid" }
 };
 
-export const LiveScanner = ({ config }: { config }) => {
+export const LiveScanner = ({ config }) => {
   const [universe, setUniverse] = useState("Nifty 50");
   const [scanning, setScanning] = useState(false);
   const [results, setResults] = useState([]);
@@ -139,14 +139,14 @@ export const LiveScanner = ({ config }: { config }) => {
   };
 
   const handleSort = (key) => {
-    let direction: 'asc' | 'desc' = 'asc';
+    let direction = 'asc';
     if (sortConfig.key === key && sortConfig.direction === 'asc') {
       direction = 'desc';
     }
     setSortConfig({ key, direction });
   };
 
-  const sortData = (data[]) => {
+  const sortData = (data) => {
     if (!sortConfig.key || !sortConfig.direction) return data;
 
     return [...data].sort((a, b) => {
@@ -191,7 +191,7 @@ export const LiveScanner = ({ config }: { config }) => {
   const momentumPicks = useMemo(() => filteredResults.filter(r => r.Strategy === "Momentum Pick" && r.Score >= 60), [filteredResults]);
   const longTermPicks = useMemo(() => filteredResults.filter(r => r.Strategy === "Long-Term Pick" && r.Score >= 60), [filteredResults]);
 
-  const SortIcon = ({ column }: { column }) => {
+  const SortIcon = ({ column }) => {
     if (sortConfig.key !== column) return <ArrowUpDown className="w-3 h-3 opacity-30" />;
     return sortConfig.direction === 'asc' ? <ChevronUp className="w-3 h-3 text-blue-500" /> : <ChevronDown className="w-3 h-3 text-blue-500" />;
   };

@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-export const MFTerminal = ({ config }: { config? }) => {
+export const MFTerminal = ({ config }) => {
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState([]);
   const [error, setError] = useState(null);
@@ -45,7 +45,7 @@ export const MFTerminal = ({ config }: { config? }) => {
   }, []);
 
   const handleSort = (key) => {
-    let direction: 'asc' | 'desc' = 'asc';
+    let direction = 'asc';
     if (sortConfig.key === key && sortConfig.direction === 'asc') {
       direction = 'desc';
     }
@@ -76,7 +76,7 @@ export const MFTerminal = ({ config }: { config? }) => {
     });
   }, [results, sortConfig]);
 
-  const SortIcon = ({ column }: { column }) => {
+  const SortIcon = ({ column }) => {
     if (sortConfig.key !== column) return <ArrowUpDown className="w-3 h-3 opacity-30" />;
     return sortConfig.direction === 'asc' ? <ChevronUp className="w-3 h-3 text-blue-500" /> : <ChevronDown className="w-3 h-3 text-blue-500" />;
   };

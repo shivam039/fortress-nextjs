@@ -2,7 +2,7 @@
   "name": "fortress-nextjs",
   "version": "2.0.0",
   "description": "Fortress Terminal v2.0 - Modern Next.js frontend for institutional-grade stock analysis. Backend API available at https://github.com/shivam039/fortress-engine",
-  "main": "dashboard/next.config.ts",
+  "main": "dashboard/next.config.js",
   "scripts": {
     "dev": "npm run dev --prefix dashboard",
     "build": "npm run build --prefix dashboard",
@@ -17,7 +17,6 @@
   "keywords": [
     "stock-analysis",
     "nextjs",
-    "typescript",
     "tailwind",
     "indian-market"
   ],

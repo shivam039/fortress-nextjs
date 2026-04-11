@@ -27,29 +27,9 @@ import {
   Area
 } from "recharts";
 
-interface OptionRow {
-  Strike;
-  Type: "CE" | "PE";
-  IV;
-  Delta;
-  Gamma;
-  Theta;
-  Vega;
-  OI;
-  Premium;
-  contractSymbol;
-}
-
-interface StrategyResult {
-  Strategy;
-  Strike | number;
-  Premium;
-  IV;
-}
-
 const UNDERLYINGS = ["^NSEI", "^NSEBANK", "NIFTYBEES.NS", "BANKBEES.NS"];
 
-export const OptionsAlgoTerminal = ({ config }: { config }) => {
+export const OptionsAlgoTerminal = ({ config }) => {
   const [underlying, setUnderlying] = useState("^NSEI");
   const [expiries, setExpiries] = useState([]);
   const [expiry, setExpiry] = useState("");
@@ -164,7 +144,7 @@ export const OptionsAlgoTerminal = ({ config }: { config }) => {
       if (selectedStrategy === "Short Straddle") {
         pnl = strat.Premium - Math.abs(price - Number(strat.Strike));
       } else {
-        const [pStrike, cStrike] = (strat.Strike as string).split(" / ").map(Number);
+        const [pStrike, cStrike] = (strat.Strike).split(" / ").map(Number);
         pnl = strat.Premium - Math.max(0, price - cStrike) - Math.max(0, pStrike - price);
       }
       data.push({

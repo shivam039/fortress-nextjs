@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { fetchWithRetry, BACKEND_URL } from '@/lib/api';
 
-export async function GET(request: Request) {
+export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const symbol = searchParams.get('symbol') || '^NSEI';
 

@@ -1,11 +1,8 @@
 /**
- * Optimized fetch utility for proxying requests to the backend with timeout and retries.
+ * Optimized fetch utilities for proxying requests to the backend with timeout and retries.
  */
 
-export const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || process.env.BACKEND_URL ||
-  (process.env.NODE_ENV === 'production'
-    ? 'https://shivam039-dev-fortress-engine.hf.space'
-    : 'http://localhost:8000');
+export { BACKEND_URL } from "@/lib/constants";
 
 export async function fetchWithTimeout(url, options = {}, timeout = 15000) {
   const controller = new AbortController();
